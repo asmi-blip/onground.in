@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>THE ROOM | ONGROUND</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;900&amp;family=Public+Sans:wght@300;400;700&amp;family=Space+Grotesk:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container": "#f2ede4",
+                        "secondary-fixed-dim": "#cbc5c2",
+                        "tertiary-fixed-dim": "#eabf8d",
+                        "surface-container-high": "#ece8df",
+                        "on-surface": "#1d1c16",
+                        "primary-fixed-dim": "#ffb4a9",
+                        "surface-container-low": "#f8f3ea",
+                        "secondary-container": "#e8e1dd",
+                        "on-primary-fixed": "#410000",
+                        "surface": "#fef9f0",
+                        "inverse-surface": "#32302a",
+                        "background": "#fef9f0",
+                        "on-tertiary-container": "#ffe7cf",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#1d1b19",
+                        "primary": "#9e2016",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#ded9d1",
+                        "tertiary": "#6a4c24",
+                        "secondary-fixed": "#e8e1dd",
+                        "surface-container-highest": "#e7e2d9",
+                        "inverse-primary": "#ffb4a9",
+                        "on-surface-variant": "#59413d",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#8e130c",
+                        "surface-variant": "#e7e2d9",
+                        "on-secondary-container": "#676461",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#8d706c",
+                        "surface-tint": "#b02d21",
+                        "outline-variant": "#e1bfb9",
+                        "tertiary-container": "#85643a",
+                        "on-tertiary-fixed-variant": "#5e411a",
+                        "primary-container": "#c0392b",
+                        "surface-bright": "#fef9f0",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-background": "#1d1c16",
+                        "secondary": "#615e5b",
+                        "tertiary-fixed": "#ffddb7",
+                        "on-secondary-fixed-variant": "#494643",
+                        "primary-fixed": "#ffdad5",
+                        "inverse-on-surface": "#f5f0e7",
+                        "on-primary-container": "#ffe5e1"
+                    },
+                    fontFamily: {
+                        "headline": ["Epilogue", "sans-serif"],
+                        "body": ["Public Sans", "sans-serif"],
+                        "label": ["Space Grotesk", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        body {
+            background-color: #1d1c16; /* Ink Background for The Room */
+            color: #fef9f0; /* Paper Text */
+        }
+        .ink-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary selection:text-white overflow-x-hidden">
+<!-- TopAppBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-stone-950 border-b-2 border-stone-100 flex justify-between items-center px-8 py-6">
+<div class="text-3xl font-black tracking-tighter text-stone-100 uppercase font-headline">
+            ONGROUND
+        </div>
+<div class="hidden md:flex gap-8 items-center">
+
+<a class="font-headline font-black uppercase tracking-tighter text-sm text-stone-100 hover:text-red-700 transition-none" href="testing_ground_the_front_door_refined.html">Testing Ground</a>
+<a class="font-headline font-black uppercase tracking-tighter text-sm text-red-700 underline decoration-2 underline-offset-8 transition-none" href="the_room_refined_engine.html">The Room</a>
+
+<a class="font-headline font-black uppercase tracking-tighter text-sm text-stone-100 hover:text-red-700 transition-none" href="manifesto_the_stamped_truth.html">Manifesto</a>
+<a class="px-4 py-2 bg-stone-100 text-stone-950 font-headline font-black uppercase tracking-tighter text-sm hover:bg-red-700 hover:text-white transition-none" href="apply_intake_partnerships.html">Apply</a>
+</div>
+<button class="md:hidden text-stone-100">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</nav>
+<main class="relative pt-32 pb-24 min-h-screen">
+<div class="absolute inset-0 ink-texture"></div>
+<!-- Hero Section: The Engine -->
+<section class="px-8 mb-32 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row items-end justify-between border-b-4 border-stone-100 pb-12 gap-8">
+<div class="md:w-2/3">
+<span class="font-label text-primary uppercase tracking-[0.3em] mb-4 block">CLASSIFIED // LEVEL 04</span>
+<h1 class="font-headline font-black text-6xl md:text-9xl uppercase leading-[0.85] tracking-tighter text-stone-100 mb-8">
+                        The engine behind <br/>Onground.
+                    </h1>
+<p class="font-body text-xl md:text-2xl text-stone-400 max-w-2xl leading-relaxed">
+                        You don’t apply to belong. You earn your way in by moving.
+                    </p>
+</div>
+<div class="w-full md:w-1/3 flex flex-col items-end text-right">
+<div class="w-24 h-24 border-2 border-stone-100 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-4xl" data-icon="lock">lock</span>
+</div>
+<p class="font-label text-xs text-stone-500 uppercase tracking-widest leading-loose">Access: Restricted</p>
+</div>
+</div>
+</section>
+<!-- What it Is & Why Not Sold -->
+<!-- Momentum Grid -->
+<!-- Call to Action -->
+<section class="px-8 max-w-5xl mx-auto text-center">
+<div class="bg-stone-100 text-stone-950 p-16 relative overflow-hidden">
+<div class="absolute top-4 right-4 rotate-3 border-2 border-primary text-primary px-4 py-1 font-headline font-black uppercase text-xl">
+                    RESTRICTED
+                </div>
+<h2 class="font-headline font-black text-5xl md:text-7xl uppercase tracking-tighter mb-8 relative z-10">
+                    Ready to move?
+                </h2>
+<p class="font-body text-lg mb-12 max-w-xl mx-auto opacity-80">
+                    If you’re seeking a seat, return to the Testing Ground. Your performance there is your application. We are watching the data.
+                </p>
+<a class="inline-block px-12 py-6 bg-stone-950 text-stone-100 font-headline font-black uppercase tracking-tighter text-xl hover:bg-primary transition-none" href="apply_intake_partnerships.html">
+                    Earn your way in
+                </a>
+<div class="mt-12 flex justify-center gap-4">
+<span class="font-label text-[10px] uppercase tracking-widest opacity-40">Ref: Testing_Ground_Alpha</span>
+<span class="font-label text-[10px] uppercase tracking-widest opacity-40">//</span>
+<span class="font-label text-[10px] uppercase tracking-widest opacity-40">Access_Key_Pending</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-stone-950 border-t-4 border-stone-100 flex flex-col md:flex-row justify-between items-end w-full px-8 py-16 gap-12 relative z-10">
+<div class="flex flex-col gap-8">
+<div class="text-xl font-black text-stone-100 uppercase font-headline tracking-tighter">ONGROUND</div>
+<p class="font-epilogue font-bold uppercase text-xs tracking-widest text-red-700">
+                ONGROUND © ADVICE IS CHEAP. PROGRESS IS NOT.
+            </p>
+</div>
+<div class="flex gap-8">
+<a class="font-epilogue font-bold uppercase text-xs tracking-widest text-stone-400 hover:text-stone-100 hover:italic transition-none" href="manifesto_the_stamped_truth.html">Manifesto</a>
+<a class="font-epilogue font-bold uppercase text-xs tracking-widest text-stone-400 hover:text-stone-100 hover:italic transition-none" href="mailto:asmi@onground.in">Contact</a>
+</div>
+</footer>
+</body></html>

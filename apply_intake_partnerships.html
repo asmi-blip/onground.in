@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;900&amp;family=Public+Sans:wght@400;700&amp;family=Space+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-container": "#ffe5e1",
+              "inverse-primary": "#ffb4a9",
+              "inverse-on-surface": "#f5f0e7",
+              "on-background": "#1d1c16",
+              "tertiary-container": "#85643a",
+              "surface-container-highest": "#e7e2d9",
+              "secondary-fixed-dim": "#cbc5c2",
+              "secondary-fixed": "#e8e1dd",
+              "surface-container": "#f2ede4",
+              "surface-bright": "#fef9f0",
+              "on-error-container": "#93000a",
+              "surface-container-high": "#ece8df",
+              "on-surface": "#1d1c16",
+              "error": "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "surface-container-low": "#f8f3ea",
+              "secondary": "#615e5b",
+              "on-tertiary-container": "#ffe7cf",
+              "background": "#fef9f0",
+              "on-secondary-fixed": "#1d1b19",
+              "surface": "#fef9f0",
+              "primary-fixed": "#ffdad5",
+              "on-tertiary": "#ffffff",
+              "inverse-surface": "#32302a",
+              "tertiary-fixed": "#ffddb7",
+              "surface-tint": "#b02d21",
+              "on-tertiary-fixed-variant": "#5e411a",
+              "on-secondary-fixed-variant": "#494643",
+              "primary-container": "#c0392b",
+              "tertiary-fixed-dim": "#eabf8d",
+              "secondary-container": "#e8e1dd",
+              "primary-fixed-dim": "#ffb4a9",
+              "primary": "#9e2016",
+              "on-secondary-container": "#676461",
+              "on-primary-fixed-variant": "#8e130c",
+              "surface-variant": "#e7e2d9",
+              "surface-container-lowest": "#ffffff",
+              "tertiary": "#6a4c24",
+              "outline": "#8d706c",
+              "on-tertiary-fixed": "#2a1700",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-primary-fixed": "#410000",
+              "surface-dim": "#ded9d1",
+              "on-primary": "#ffffff",
+              "outline-variant": "#e1bfb9",
+              "on-surface-variant": "#59413d"
+            },
+            fontFamily: {
+              "headline": ["Epilogue"],
+              "body": ["Public Sans"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .stamp-effect {
+            transform: rotate(-3deg);
+            display: inline-block;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #f7ce68 0%, #62cbd0 50%, #f7ce68 100%);
+            background-size: 200% 200%;
+        }
+        .document-shadow {
+            box-shadow: 20px 20px 0px 0px #1d1c16;
+        }
+        .vertical-label {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #fef9f0;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1d1c16;
+        }
+        .submit-loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 9999;
+            padding: 16px 24px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border: 2px solid #1d1c16;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast.success { background: #1d1c16; color: white; }
+        .toast.error { background: #9e2016; color: white; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-white custom-scrollbar gradient-bg min-h-screen">
+<!-- Navigation -->
+<nav class="bg-white/90 backdrop-blur-sm border-b-2 border-on-surface px-8 py-4 flex justify-between items-center sticky top-0 z-[60]">
+<div class="text-3xl font-black tracking-tighter uppercase font-headline" style="">ONGROUND</div>
+<div class="hidden md:flex gap-8 items-center font-headline font-black uppercase text-sm tracking-widest">
+<a class="hover:text-primary" href="testing_ground_the_front_door_refined.html" style="">Testing Ground</a>
+<a class="hover:text-primary" href="the_room_refined_engine.html" style="">The Room</a>
+<a class="hover:text-primary" href="manifesto_the_stamped_truth.html" style="">Manifesto</a>
+<a class="text-primary border-b-2 border-primary" href="apply_intake_partnerships.html" style="">Apply</a>
+</div>
+<button class="md:hidden" style="">
+<span class="material-symbols-outlined" style="">menu</span>
+</button>
+</nav>
+<main class="max-w-7xl mx-auto px-6 pt-12 pb-32 relative">
+<!-- Classification Banner -->
+<div class="absolute top-8 -left-4 bg-[#9e2016] text-white px-6 py-2 font-headline font-black uppercase tracking-widest text-sm z-50 transform -rotate-1 shadow-lg" style="">
+        CLASSIFICATION: RESTRICTED
+    </div>
+<!-- Right Side ID Tag -->
+<div class="absolute top-12 -right-2 bg-[#9e2016] text-white px-1 py-4 font-headline font-black uppercase text-[10px] tracking-tighter vertical-label z-50" style="">
+        FORM_ID: 772-B
+    </div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left Side: Massive Headline & Warning -->
+<div class="lg:col-span-5 pt-20">
+<h1 class="font-headline font-black text-6xl md:text-8xl lg:text-[10rem] leading-[0.85] uppercase tracking-tighter mb-12" style="">
+                IF YOU'RE GENUINELY BUILDING, <span class="text-primary" style="">APPLY.</span>
+</h1>
+<div class="max-w-md">
+<div class="w-full h-1 bg-on-surface mb-8"></div>
+<h3 class="font-headline font-black text-xl text-primary uppercase mb-4" style="">Warning:</h3>
+<p class="font-body text-xl font-bold leading-tight" style="">
+                    If you want inspiration, this is not for you. This space is reserved for operators moving at high velocity. We do not facilitate tourism.
+                </p>
+</div>
+</div>
+<!-- Right Side: White Document Box -->
+<div class="lg:col-span-7 bg-white p-8 md:p-12 document-shadow border-2 border-on-surface">
+<!-- Form Header -->
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-label text-[10px] uppercase font-bold opacity-60 block" style="">Document No.</span>
+<h2 class="font-headline font-black text-2xl md:text-4xl uppercase tracking-tighter" style="">Application for Ground Entry</h2>
+</div>
+<div class="text-right">
+<span class="font-label text-[10px] uppercase font-bold opacity-60 block" style="">Status</span>
+<div class="border-2 border-on-surface px-4 py-1 mt-1">
+<span class="font-label text-xs font-black uppercase" style="">Awaiting Input</span>
+</div>
+</div>
+</div>
+<div class="w-full h-[2px] bg-on-surface mb-12"></div>
+<!-- Form Content -->
+<form class="space-y-12" id="onground-form"><section id="section-contact-name">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-2 h-2 bg-primary"></div>
+<h3 class="font-headline font-black text-sm md:text-base uppercase tracking-wider" style="">00. CONTACT NAME</h3>
+</div>
+<textarea id="contactName" class="w-full bg-[#f8f3ea] border-0 border-b-2 border-on-surface p-6 font-body text-lg placeholder:opacity-40 focus:ring-0 focus:border-primary resize-none" placeholder="What is your name?" rows="1"></textarea>
+</section><section id="section-brand-name">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-2 h-2 bg-primary"></div>
+<h3 class="font-headline font-black text-sm md:text-base uppercase tracking-wider" style="">00. BRAND NAME</h3>
+</div>
+<textarea id="brandName" class="w-full bg-[#f8f3ea] border-0 border-b-2 border-on-surface p-6 font-body text-lg placeholder:opacity-40 focus:ring-0 focus:border-primary resize-none" placeholder="What is the name of your brand or project?" rows="1"></textarea>
+</section><section id="section-whatsapp">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-2 h-2 bg-primary"></div>
+<h3 class="font-headline font-black text-sm md:text-base uppercase tracking-wider" style="">00. WHATSAPP NUMBER</h3>
+</div>
+<textarea id="whatsapp" class="w-full bg-[#f8f3ea] border-0 border-b-2 border-on-surface p-6 font-body text-lg placeholder:opacity-40 focus:ring-0 focus:border-primary resize-none" placeholder="Include country code (e.g. +91 98765 43210)" rows="1"></textarea>
+</section>
+<!-- Section 01 -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-2 h-2 bg-primary"></div>
+<h3 class="font-headline font-black text-sm md:text-base uppercase tracking-wider" style="">01. Project Intent &amp; Architecture</h3>
+</div>
+<textarea id="projectIntent" class="w-full bg-[#f8f3ea] border-0 border-b-2 border-on-surface p-6 font-body text-lg placeholder:opacity-40 focus:ring-0 focus:border-primary resize-none" placeholder="Describe the mechanism you are building. Clarity about competitors and where you stand is essential." rows="4"></textarea>
+</section>
+<!-- Section 02 -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-2 h-2 bg-primary"></div>
+<h3 class="font-headline font-black text-sm md:text-base uppercase tracking-wider" style="">02. Temporal Horizon (Timeline)</h3>
+</div>
+<textarea id="timeline" class="w-full bg-[#f8f3ea] border-0 border-b-2 border-on-surface p-6 font-body text-lg placeholder:opacity-40 focus:ring-0 focus:border-primary resize-none" placeholder="What stage are you at ?If you are applying to launch your product in the room  along with the form you must write an email to us at asmi@onground.in" rows="1"></textarea>
+</section>
+<!-- Section 03 -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-2 h-2 bg-primary"></div>
+<h3 class="font-headline font-black text-sm md:text-base uppercase tracking-wider" style="">03. Critical Failure Point (Self-Awareness Filter)</h3>
+</div>
+<textarea id="criticalFailure" class="w-full bg-[#f8f3ea] border-0 border-b-2 border-on-surface p-6 font-body text-lg placeholder:opacity-40 focus:ring-0 focus:border-primary resize-none" placeholder="What is the hardest challenge currently threatening the mission? If you don't know, you haven't started." rows="3"></textarea>
+</section>
+<!-- Section 04 -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-2 h-2 bg-primary"></div>
+<h3 class="font-headline font-black text-sm md:text-base uppercase tracking-wider" style="">04. Systemic Outcome</h3>
+</div>
+<textarea id="systemicOutcome" class="w-full bg-[#f8f3ea] border-0 border-b-2 border-on-surface p-6 font-body text-lg placeholder:opacity-40 focus:ring-0 focus:border-primary resize-none" placeholder="If this succeeds, what changes in the real world?" rows="2"></textarea>
+</section>
+<!-- Submit Section -->
+<div class="flex flex-col md:flex-row items-stretch md:items-center gap-6 pt-12">
+<div class="flex-1 flex items-center gap-4">
+<div class="border-2 border-on-surface p-3 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl" style="">fingerprint</span>
+</div>
+<p class="font-label text-[10px] uppercase font-bold leading-tight opacity-70" style="">
+                            By submitting, you acknowledge that progress is the only valid metric.
+                        </p>
+</div>
+<button class="bg-[#1d1c16] text-white px-10 py-6 font-headline font-black text-xl uppercase tracking-tighter hover:bg-primary transition-colors flex items-center justify-between gap-8 group" style="" type="submit">
+                        Submit for Testing
+                        <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform" style="">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Footer Context Blocks -->
+<div class="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-white/40 backdrop-blur-sm border-2 border-on-surface p-6 relative overflow-hidden">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-primary text-sm" style='font-variation-settings: "FILL" 1;'>verified_user</span>
+<span class="font-headline font-black text-xs uppercase tracking-widest" style="">Incase you are looking to launch </span>
+</div>
+<p class="font-label text-[10px] uppercase leading-relaxed opacity-80" style="">If you wish to launch at the ground mention it in the application</p>
+</div>
+<div class="border-l-4 border-primary pl-6 py-2">
+<span class="font-headline font-black text-[10px] uppercase tracking-widest text-primary mb-2 block" style="">Selection Process</span>
+<p class="font-body text-sm font-bold italic leading-snug" style="">
+                We do not provide feedback on rejections. Silent triage is our primary operating mode.
+            </p>
+</div>
+<div class="border-l-4 border-on-surface pl-6 py-2">
+<span class="font-headline font-black text-[10px] uppercase tracking-widest opacity-60 mb-2 block" style="">Confidentiality</span>
+<p class="font-body text-sm font-bold leading-snug" style="">
+                Your project details remain within the circle. We value architectural integrity above all.
+            </p>
+</div>
+</div>
+</main>
+<footer class="bg-[#1d1c16] text-white py-20 px-8 border-t-8 border-primary">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+<div class="space-y-6">
+<div class="text-4xl font-black tracking-tighter uppercase font-headline" style="">ONGROUND</div>
+<p class="font-label text-xs uppercase tracking-widest opacity-60" style="">ONGROUND © Advice is cheap. Progress is not.</p>
+</div>
+<div class="flex flex-col md:flex-row gap-12 text-right items-start md:items-end">
+<div class="flex flex-col gap-3 font-headline font-black uppercase text-xs tracking-[0.3em]">
+<a class="hover:text-primary" href="manifesto_the_stamped_truth.html" style="">Manifesto</a>
+
+</div>
+<div class="border-l-2 border-white/20 pl-8 h-12 flex items-center">
+<span class="material-symbols-outlined text-4xl opacity-40" style="">terminal</span>
+</div>
+</div>
+<div class="w-full md:w-auto mt-12 md:mt-0">
+<a class="font-label text-[10px] uppercase tracking-[0.2em] opacity-40 hover:opacity-100 hover:text-primary transition-all" href="/cdn-cgi/l/email-protection#38594b55517857565f4a574d565c165156" style="">
+    for partnerships: <span class="__cf_email" data-cfemail="38594b55517857565f4a574d565c165156">asmi@onground.in</span>
+  </a>
+</div></div>
+</footer>
+
+<!-- Toast Notification -->
+<div id="toast" style="position:fixed;bottom:32px;right:32px;z-index:9999;padding:16px 24px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.1em;border:2px solid #1d1c16;transform:translateY(100px);opacity:0;transition:all 0.4s cubic-bezier(0.16,1,0.3,1);"></div>
+
+<script>
+  // =============================================
+  // PASTE YOUR GOOGLE APPS SCRIPT URL BELOW
+  // =============================================
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbwim0oXHAu_fCB_cOO4cf5GkMlaWtGfvTMihTqfFL-C1IWc0DqTy92i3wVDyYd9aKU1/exec";
+  // =============================================
+
+  const form = document.getElementById("onground-form");
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const toast = document.getElementById("toast");
+
+  function showToast(message, type) {
+    toast.textContent = message;
+    toast.style.background = type === "error" ? "#9e2016" : "#1d1c16";
+    toast.style.color = "white";
+    toast.style.transform = "translateY(0)";
+    toast.style.opacity = "1";
+    setTimeout(function() {
+      toast.style.transform = "translateY(100px)";
+      toast.style.opacity = "0";
+    }, 4000);
+  }
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    var payload = {
+      contactName:     document.getElementById("contactName").value.trim(),
+      brandName:       document.getElementById("brandName").value.trim(),
+      whatsapp:        document.getElementById("whatsapp").value.trim(),
+      projectIntent:   document.getElementById("projectIntent").value.trim(),
+      timeline:        document.getElementById("timeline").value.trim(),
+      criticalFailure: document.getElementById("criticalFailure").value.trim(),
+      systemicOutcome: document.getElementById("systemicOutcome").value.trim(),
+    };
+
+    if (!payload.contactName || !payload.brandName || !payload.whatsapp) {
+      showToast("Contact name, brand & WhatsApp are required.", "error");
+      return;
+    }
+
+    submitBtn.style.opacity = "0.6";
+    submitBtn.style.pointerEvents = "none";
+    var originalHTML = submitBtn.innerHTML;
+    submitBtn.innerHTML = 'Transmitting... <span class="material-symbols-outlined">hourglass_top</span>';
+
+    try {
+      await fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      showToast("✓ Application received. Silent triage begins now.", "success");
+      form.reset();
+    } catch(err) {
+      showToast("Transmission failed. Check your connection.", "error");
+    } finally {
+      submitBtn.style.opacity = "1";
+      submitBtn.style.pointerEvents = "auto";
+      submitBtn.innerHTML = originalHTML;
+    }
+  });
+</script>
+</body>
+</html>
